@@ -487,3 +487,480 @@ body.scrollable {
 }
 
 html { scroll-behavior: smooth; }
+
+
+/* New CSS Style for department */
+
+.sl-section {
+  --sl-black: #000000;
+  --sl-white: #ffffff;
+  --sl-navy: #00117f;
+  --sl-navy-text: #0a1189;
+  --sl-yellow: #ffd600;
+  --sl-ocean: #06507f;
+  --sl-gold: #dda117;
+  --sl-ink: #111111;
+
+  --sl-font-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --sl-font-logo: "Saira Semi Condensed", "Montserrat", Arial, sans-serif;
+
+  --u: min(1.7123vw, 24px);
+
+  max-width: calc(58.4 * var(--u));
+  margin-inline: auto;
+  font-family: var(--sl-font-body);
+  font-size: calc(1.3 * var(--u));
+  line-height: 1.2;
+  color: var(--sl-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Scoped reset: only affects elements inside an sl-section */
+.sl-section,
+.sl-section *,
+.sl-section *::before,
+.sl-section *::after { box-sizing: border-box; }
+
+.sl-section :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
+.sl-section :where(ul) { list-style: none; }
+.sl-section :where(img) { display: block; max-width: 100%; }
+.sl-section :where(a) { color: inherit; text-decoration: none; }
+.sl-section :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ---------- Logo ---------- */
+.sl-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.4 * var(--u));
+  color: var(--sl-white);
+}
+.sl-logo__icon { width: calc(1.8 * var(--u)); height: calc(1.8 * var(--u)); flex: none; }
+.sl-logo__text {
+  font-family: var(--sl-font-logo);
+  font-weight: 700;
+  font-size: calc(1.45 * var(--u));
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+.sl-logo__amp { font-weight: 600; font-size: 0.85em; margin-inline: 0.05em; }
+.sl-logo--footer .sl-logo__icon { width: calc(2.1 * var(--u)); height: calc(2.1 * var(--u)); }
+.sl-logo--footer .sl-logo__text { font-size: calc(1.85 * var(--u)); }
+
+/* ---------- Header ---------- */
+.sl-site-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(4.1 * var(--u));
+  padding: 0 calc(1.3 * var(--u)) 0 calc(0.6 * var(--u));
+  background: var(--sl-black);
+}
+
+.sl-nav-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.sl-nav-burger {
+  display: block;
+  position: relative;
+  width: calc(1.8 * var(--u));
+  height: calc(1.8 * var(--u));
+  cursor: pointer;
+}
+.sl-nav-burger::before,
+.sl-nav-burger::after,
+.sl-nav-burger span {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(0.2 * var(--u));
+  background: var(--sl-white);
+  transition: transform 0.2s, opacity 0.2s;
+}
+.sl-nav-burger::before { top: calc(0.2 * var(--u)); }
+.sl-nav-burger span    { top: calc(0.8 * var(--u)); }
+.sl-nav-burger::after  { top: calc(1.4 * var(--u)); }
+
+.sl-nav-toggle:focus-visible + .sl-nav-burger { outline: 2px solid var(--sl-white); outline-offset: 4px; }
+.sl-nav-toggle:checked + .sl-nav-burger::before { transform: translateY(calc(0.6 * var(--u))) rotate(45deg); }
+.sl-nav-toggle:checked + .sl-nav-burger::after  { transform: translateY(calc(-0.6 * var(--u))) rotate(-45deg); }
+.sl-nav-toggle:checked + .sl-nav-burger span    { opacity: 0; }
+
+/* Dropdown menu: hidden by default so the design is unchanged */
+.sl-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: none;
+  background: var(--sl-black);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.sl-nav-toggle:checked ~ .sl-nav { display: block; }
+.sl-nav a {
+  display: block;
+  padding: calc(1.1 * var(--u)) calc(1.6 * var(--u));
+  color: var(--sl-white);
+  font-size: calc(1.3 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sl-nav a:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* ---------- Buttons ---------- */
+.sl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(15.5 * var(--u));
+  height: calc(2.8 * var(--u));
+  border: calc(0.15 * var(--u)) solid currentColor;
+  font-family: var(--sl-font-body);
+  font-size: calc(1.25 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+.sl-btn--light { color: var(--sl-white); }
+.sl-btn--dark  { color: var(--sl-black); }
+.sl-btn--light:hover { background: var(--sl-white); color: var(--sl-black); }
+.sl-btn--dark:hover  { background: var(--sl-black); color: var(--sl-white); }
+.sl-btn--sm {
+  width: calc(12.3 * var(--u));
+  height: calc(2.2 * var(--u));
+  font-size: calc(1.1 * var(--u));
+  border-width: calc(0.12 * var(--u));
+}
+
+
+
+/* ---------- Tagline + intro box ---------- */
+.sl-tagline {
+  padding: calc(2 * var(--u)) calc(1.8 * var(--u)) calc(1.3 * var(--u));
+  text-align: center;
+  background: var(--sl-white);
+}
+.sl-tagline__title {
+  font-size: calc(2.55 * var(--u));
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--sl-navy-text);
+}
+.sl-tagline__box {
+  display: grid;
+  grid-template-columns: calc(17.4 * var(--u)) 1fr;
+  align-items: center;
+  gap: calc(2.5 * var(--u));
+  width: calc(45.8 * var(--u));
+  max-width: 100%;
+  min-height: calc(12.9 * var(--u));
+  margin: calc(2.6 * var(--u)) auto 0;
+  padding: calc(1.5 * var(--u)) calc(1.7 * var(--u));
+  border: calc(0.2 * var(--u)) solid var(--sl-black);
+  border-radius: calc(1.6 * var(--u));
+  text-align: left;
+}
+.sl-tagline__heading {
+  font-size: calc(2.1 * var(--u));
+  font-weight: 700;
+  line-height: 1.22;
+}
+.sl-tagline__text {
+  font-size: calc(1.35 * var(--u));
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: justify;
+}
+
+/* ---------- Feature sections (shared) ---------- */
+.sl-feature {
+  display: grid;
+  align-items: center;
+  column-gap: calc(2.4 * var(--u));
+}
+.sl-feature__title {
+  font-size: calc(2.6 * var(--u));
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+}
+.sl-feature__title--center { text-align: center; }
+.sl-feature__sub {
+  margin-top: calc(0.7 * var(--u));
+  font-size: calc(1.25 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sl-feature__body {
+  margin-top: calc(0.9 * var(--u));
+  font-size: calc(1.3 * var(--u));
+  font-weight: 300;
+  line-height: 1.19;
+  text-align: justify;
+}
+.sl-feature__body strong { font-weight: 700; }
+.sl-feature .sl-btn {
+  display: flex;
+  margin-top: calc(2.2 * var(--u));
+  margin-left: var(--btn-offset, 0);
+}
+.sl-feature__title + .sl-feature__body { margin-top: calc(2 * var(--u)); }
+
+/* ---------- Section images (one combined image per section) ----------
+   Export each combined image at the ratio below for a perfect fit. */
+.sl-collage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.sl-collage--a { aspect-ratio: 212 / 154; }   /* Join Our Community        */
+.sl-collage--b { aspect-ratio: 220 / 168; }   /* Small Groups              */
+.sl-collage--c { aspect-ratio: 225 / 198; }   /* Community Ministry        */
+.sl-collage--d { aspect-ratio: 244 / 182; }   /* Department of Discipleship */
+.sl-collage--e { aspect-ratio: 227 / 169; }   /* Department of Worship      */
+
+/* ---------- Section: Join Our Community (navy) ---------- */
+.sl-feature--community {
+  grid-template-columns: 29.9fr 21.2fr;
+  min-height: calc(25.8 * var(--u));
+  padding: calc(2.5 * var(--u)) calc(1.8 * var(--u)) calc(2.5 * var(--u)) calc(3.1 * var(--u));
+  background: var(--sl-navy);
+  color: var(--sl-white);
+  max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0px 20px;
+}
+.sl-feature--community .sl-feature__body { font-size: calc(1.3 * var(--u)); }
+
+/* ---------- Section: Small Groups (yellow) ---------- */
+.sl-feature--groups {
+  grid-template-columns: 22fr 30fr;
+  column-gap: calc(1.3 * var(--u));
+  min-height: calc(23.6 * var(--u));
+  padding: calc(2 * var(--u)) calc(2.2 * var(--u)) calc(2 * var(--u)) calc(2.9 * var(--u));
+  background: var(--sl-yellow);
+  color: var(--sl-black);
+  --btn-offset: calc(6 * var(--u));
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0px 20px;
+}
+.sl-feature--groups .sl-collage { order: -1; }
+.sl-feature--groups .sl-feature__title { font-size: calc(2.7 * var(--u)); }
+.sl-feature--groups .sl-feature__sub { margin-top: calc(0.4 * var(--u)); }
+.sl-feature--groups .sl-feature__body { font-weight: 400; margin-top: calc(0.8 * var(--u)); }
+
+/* ---------- Section: Community Ministry (black) ---------- */
+.sl-feature--ministry {
+  grid-template-columns: 28.2fr 22.5fr;
+  column-gap: calc(1.1 * var(--u));
+  min-height: calc(26.7 * var(--u));
+  padding: calc(2 * var(--u)) calc(3.5 * var(--u)) calc(2 * var(--u)) calc(3.1 * var(--u));
+  background: var(--sl-black);
+  color: var(--sl-white);
+  --btn-offset: calc(5.7 * var(--u));
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0px 20px;
+}
+.sl-feature--ministry .sl-feature__title { font-size: calc(2.8 * var(--u)); }
+.sl-feature--ministry .sl-feature__sub { margin-top: calc(0.5 * var(--u)); }
+.sl-feature--ministry .sl-feature__body { margin-top: calc(0.9 * var(--u)); }
+
+/* ---------- Section: Department of Discipleship (white) ---------- */
+.sl-feature--discipleship {
+  grid-template-columns: 24.4fr 29.5fr;
+  column-gap: calc(1.6 * var(--u));
+  min-height: calc(26 * var(--u));
+  padding: calc(2 * var(--u)) calc(1.9 * var(--u)) calc(2 * var(--u)) calc(1 * var(--u));
+  background: var(--sl-white);
+  color: var(--sl-black);
+  --btn-offset: calc(5.4 * var(--u));
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0px 20px;
+}
+.sl-feature--discipleship .sl-collage { order: -1; }
+.sl-feature--discipleship .sl-feature__title { font-size: calc(2.7 * var(--u)); line-height: 1.1; }
+.sl-feature--discipleship .sl-feature__sub { margin-top: calc(0.9 * var(--u)); }
+.sl-feature--discipleship .sl-feature__body { font-weight: 400; margin-top: calc(0.8 * var(--u)); }
+
+/* ---------- Section: Department of Worship (ocean blue) ---------- */
+.sl-feature--worship {
+  grid-template-columns: 28.6fr 22.7fr;
+  column-gap: calc(1 * var(--u));
+  min-height: calc(28.8 * var(--u));
+  padding: calc(2 * var(--u)) calc(3.3 * var(--u)) calc(2 * var(--u)) calc(2.8 * var(--u));
+  background: var(--sl-ocean);
+  color: var(--sl-white);
+  --btn-offset: calc(4.5 * var(--u));
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0px 20px;
+}
+.sl-feature--worship .sl-feature__title { font-size: calc(2.8 * var(--u)); line-height: 1.1; padding-left: calc(0.3 * var(--u)); }
+.sl-feature--worship .sl-feature__sub { margin-top: calc(0.8 * var(--u)); padding-left: calc(0.3 * var(--u)); max-width: calc(27 * var(--u)); }
+.sl-feature--worship .sl-feature__body { font-weight: 400; margin-top: calc(0.8 * var(--u)); }
+
+/* ---------- Section: Our Ministry (gold) ---------- */
+.sl-ministries {
+  min-height: calc(25.2 * var(--u));
+  padding: calc(2.2 * var(--u)) calc(1.8 * var(--u)) calc(2 * var(--u));
+  text-align: center;
+  background: var(--sl-gold);
+  color: var(--sl-white);
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0px 20px;
+}
+.sl-ministries__title {
+  font-size: calc(3.3 * var(--u));
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+/* Space reserved for the ministry slider / carousel */
+.sl-ministries__slider { min-height: calc(15 * var(--u)); }
+
+/* ---------- Section: Our story ---------- */
+.sl-story {
+  padding: calc(2.6 * var(--u)) calc(1.8 * var(--u)) calc(4.4 * var(--u));
+  text-align: center;
+  background: var(--sl-white);
+  color: var(--sl-black);
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: -1px 20px;
+}
+.sl-story__title {
+  font-size: calc(2.5 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sl-story__text {
+  margin-top: calc(0.7 * var(--u));
+  font-size: calc(0.95 * var(--u));
+  font-weight: 500;
+}
+.sl-story .sl-btn {
+  width: calc(15.6 * var(--u));
+  margin-top: calc(3.4 * var(--u));
+}
+
+/* ---------- Footer (black arch) ---------- */
+.sl-site-footer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(20 * var(--u));
+  padding-top: calc(0.6 * var(--u));
+  background: var(--sl-black);
+  border-radius: 50% 50% 0 0 / calc(8 * var(--u)) calc(8 * var(--u)) 0 0;
+}
+
+/* ==========================================================
+   Mobile: stack the layout (below 600px)
+   ========================================================== */
+@media (max-width: 600px) {
+  .sl-section { --u: 10px; max-width: none; }
+
+  .sl-site-header { height: calc(5 * var(--u)); padding: 0 calc(1.6 * var(--u)); }
+  .sl-logo__text { font-size: calc(1.7 * var(--u)); }
+  .sl-logo__icon { width: calc(2.2 * var(--u)); height: calc(2.2 * var(--u)); }
+  .sl-nav-burger { width: calc(2.2 * var(--u)); height: calc(2.2 * var(--u)); }
+  .sl-nav-burger::before { top: calc(0.3 * var(--u)); }
+  .sl-nav-burger span    { top: calc(1 * var(--u)); }
+  .sl-nav-burger::after  { top: calc(1.7 * var(--u)); }
+
+  .sl-hero { min-height: calc(36 * var(--u)); }
+  .sl-hero__title { font-size: calc(4 * var(--u)); }
+  .sl-btn--sm { width: calc(15 * var(--u)); height: calc(3.2 * var(--u)); font-size: calc(1.3 * var(--u)); }
+
+  .sl-tagline { padding: calc(3 * var(--u)) calc(1.6 * var(--u)) calc(2.4 * var(--u)); }
+  .sl-tagline__title { font-size: calc(2.6 * var(--u)); }
+  .sl-tagline__box {
+    grid-template-columns: 1fr;
+    gap: calc(1.2 * var(--u));
+    width: 100%;
+    padding: calc(2 * var(--u)) calc(1.8 * var(--u));
+  }
+  .sl-tagline__heading { font-size: calc(2.4 * var(--u)); }
+  .sl-tagline__text { font-size: calc(1.5 * var(--u)); line-height: 1.35; }
+
+  .sl-feature,
+  .sl-feature--community,
+  .sl-feature--groups,
+  .sl-feature--ministry,
+  .sl-feature--discipleship,
+  .sl-feature--worship {
+    grid-template-columns: 1fr;
+    row-gap: calc(2.8 * var(--u));
+    min-height: 0;
+    padding: calc(3.6 * var(--u)) calc(2 * var(--u));
+  }
+  .sl-feature--groups .sl-collage,
+  .sl-feature--discipleship .sl-collage { order: 0; }
+  .sl-collage { max-width: calc(40 * var(--u)); margin-inline: auto; }
+
+  .sl-feature__title,
+  .sl-feature--groups .sl-feature__title,
+  .sl-feature--ministry .sl-feature__title,
+  .sl-feature--discipleship .sl-feature__title,
+  .sl-feature--worship .sl-feature__title { font-size: calc(3 * var(--u)); padding-left: 0; }
+  .sl-feature__sub,
+  .sl-feature--worship .sl-feature__sub { font-size: calc(1.5 * var(--u)); max-width: none; padding-left: 0; }
+  .sl-feature__body { font-size: calc(1.5 * var(--u)); line-height: 1.4; text-align: left; }
+  .sl-feature .sl-btn {
+    width: 100%;
+    max-width: calc(24 * var(--u));
+    height: calc(4.4 * var(--u));
+    margin-inline: auto;
+    margin-top: calc(2.6 * var(--u));
+    font-size: calc(1.4 * var(--u));
+  }
+
+  .sl-ministries { min-height: 0; padding: calc(3.4 * var(--u)) calc(1.6 * var(--u)) calc(2.4 * var(--u)); }
+  .sl-ministries__title { font-size: calc(3.4 * var(--u)); }
+  .sl-ministries__slider { min-height: calc(16 * var(--u)); }
+
+  .sl-story { padding: calc(3.2 * var(--u)) calc(1.6 * var(--u)) calc(5 * var(--u)); }
+  .sl-story__title { font-size: calc(3 * var(--u)); }
+  .sl-story__text { font-size: calc(1.3 * var(--u)); line-height: 1.4; }
+  .sl-story .sl-btn { width: calc(24 * var(--u)); height: calc(4.4 * var(--u)); font-size: calc(1.4 * var(--u)); margin-top: calc(2.6 * var(--u)); }
+
+  .sl-site-footer {
+    min-height: calc(18 * var(--u));
+    padding-top: calc(1.2 * var(--u));
+    border-radius: 50% 50% 0 0 / calc(7 * var(--u)) calc(7 * var(--u)) 0 0;
+  }
+  .sl-logo--footer .sl-logo__text { font-size: calc(2.2 * var(--u)); }
+  .sl-logo--footer .sl-logo__icon { width: calc(2.6 * var(--u)); height: calc(2.6 * var(--u)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-section,
+  .sl-section *,
+  .sl-section *::before,
+  .sl-section *::after { transition: none !important; }
+}
+
+.padding-community{
+
+padding-top: 40px;
+
+}
