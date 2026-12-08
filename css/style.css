@@ -3803,6 +3803,8 @@ layer(design-system.symbols);
   font-weight: 700;
   line-height: 1.32;
   color: var(--sl-welcome-ink);
+      font-size: 1em;
+    font-weight: 600;
 }
 
 .sl-welcome__tagline {
@@ -3821,4 +3823,7 @@ layer(design-system.symbols);
   margin: 1.5em auto 1.3em;
   border: 0;
   border-top: 1px solid var(--sl-welcome-ink);
+}
+.pfc-color-blue{
+    color: #031277 !important;
 }
