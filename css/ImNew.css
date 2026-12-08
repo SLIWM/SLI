@@ -435,7 +435,7 @@ body.scrollable {
   justify-content: center;
   min-height: 70vh;
   padding: 80px 20px;
-  background: url("../images/LG.jpg") center / cover no-repeat;
+  background: url("../images/imnew_header.png") center / cover no-repeat;
   color: #fff;
   text-align: center;
 }
@@ -720,7 +720,7 @@ html { scroll-behavior: smooth; }
   height: auto;
   object-fit: contain;
 }
-.sl-collage--a { aspect-ratio: 212 / 154; }   /* Join Our Community        */
+.sl-collage--a { aspect-ratio: 150 / 154; }   /* Join Our Community        */
 .sl-collage--b { aspect-ratio: 220 / 168; }   /* Small Groups              */
 .sl-collage--c { aspect-ratio: 225 / 198; }   /* Community Ministry        */
 .sl-collage--d { aspect-ratio: 244 / 182; }   /* Department of Discipleship */
@@ -845,7 +845,7 @@ html { scroll-behavior: smooth; }
     max-width: 100%;
     width: 100%;
     margin: 0 auto;
-    padding: -1px 20px;
+    padding: -2px 20px;
 }
 .sl-story__title {
   font-size: calc(2.5 * var(--u));
@@ -959,8 +959,3 @@ html { scroll-behavior: smooth; }
   .sl-section *::after { transition: none !important; }
 }
 
-.padding-community{
-
-padding-top: 40px;
-
-}
