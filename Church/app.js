@@ -131,13 +131,47 @@ app.directive('navReady', function () {
     };
 });
 
+var SITE_NAME = "Salt and Light Church";
+var DEFAULT_DESCRIPTION = "Join Salt and Light Church in San Pedro, Laguna, a Christ-centered community. Connect, grow in faith, and serve others.";
+
+// Per-page title and description, keyed by route path.
+var PAGE_META = {
+    "/home": { title: "Home", description: DEFAULT_DESCRIPTION },
+    "/ImNew": { title: "I'm New", description: "New to Salt and Light Church? Start here to get to know us and plan your first visit." },
+    "/OurServices": { title: "Services", description: "Baptisms, weddings, wakes and funerals, dedications and other special services at Salt and Light Church." },
+    "/contactUs": { title: "Contact Us", description: "Get in touch with Salt and Light Church for general inquiries." },
+    "/Corramdeo": { title: "Coram Deo Worship", description: "Meet Coram Deo, the worship ministry of Salt and Light Church." },
+    "/Grow": { title: "Training and Equipping", description: "Training and equipping at Salt and Light Church to help you grow in faith." },
+    "/GrowTogether": { title: "Seminars and Conferences", description: "Seminars and conferences to grow together as a church family at Salt and Light Church." },
+    "/LifeGroup": { title: "Small Groups", description: "Join a small group at Salt and Light Church and grow in community." },
+    "/Location": { title: "Location", description: "Find Salt and Light Church in San Pedro, Laguna, with address and directions." },
+    "/MeetTheTeam": { title: "Meet Our Ministers", description: "Meet the pastors and ministers who serve at Salt and Light Church." },
+    "/MWF": { title: "Men and Women of Faith", description: "Men and Women of Faith, a ministry of Salt and Light Church." },
+    "/PrayerWarriors": { title: "Prayer Warriors", description: "Join the Prayer Warriors, the prayer ministry of Salt and Light Church." },
+    "/Remnant": { title: "Remnant", description: "Remnant, a ministry of Salt and Light Church." },
+    "/SaltAndLightKids": { title: "Salt and Light Kids", description: "Salt and Light Kids, the children's ministry of Salt and Light Church." },
+    "/SundayWorship": { title: "Sunday Worship", description: "Watch Sunday worship services and sermons from Salt and Light Church." },
+    "/tithes": { title: "Ways to Give", description: "Ways to give tithes and offerings to Salt and Light Church." },
+    "/Volunteer": { title: "Volunteer", description: "Serve with us. Find a volunteer team at Salt and Light Church." },
+    "/VolunteerForm": { title: "Volunteer Form", description: "Sign up to volunteer with Salt and Light Church." },
+    "/WednesdayWorship": { title: "Wednesday Worship", description: "Watch Wednesday worship services and sermons from Salt and Light Church." },
+    "/whoweare": { title: "Who We Are", description: "Learn who we are at Salt and Light Church." },
+    "/YAFC": { title: "Youth Ambassadors for Christ", description: "Youth Ambassadors for Christ (YAFC), the youth ministry of Salt and Light Church." },
+    "/ANC": { title: "Weekly Announcements", description: "Weekly announcements and updates from Salt and Light Church." },
+    "/admin": { title: "Admin", description: DEFAULT_DESCRIPTION },
+    "/beliefs": { title: "Statement of Beliefs", description: "What we believe: the statement of faith of Salt and Light Church." }
+};
+
+function setPageMeta(route) {
+    var info = (route && PAGE_META[route.originalPath]) || {};
+    document.title = info.title ? info.title + " | " + SITE_NAME : SITE_NAME;
+    var tag = document.querySelector('meta[name="description"]');
+    if (tag) tag.setAttribute("content", info.description || DEFAULT_DESCRIPTION);
+}
+
 app.run(function ($rootScope, $route) {
     $rootScope.$on('$routeChangeSuccess', function () {
-        if ($route.current && $route.current.title) {
-            document.title = $route.current.title;
-        } else {
-            document.title = "Salt and Light Church"; // default title
-        }
+        setPageMeta($route.current);
     });
 });
 

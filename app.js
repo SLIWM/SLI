@@ -169,3 +169,23 @@ app.directive("fadeInOnScroll", function () {
     }
   };
 });
+
+// Per-page title and description
+app.run(function ($rootScope, $route) {
+  var siteName = "Salt and Light Church";
+  var defaultDescription = "Join Salt and Light Church in San Pedro, Laguna, a Christ-centered community. Connect, grow in faith, and serve others.";
+  var pages = {
+    "/home": { title: "Home", description: defaultDescription },
+    "/community": {
+      title: "Community Ministry",
+      description: "Community ministry at Salt and Light Church: scholarship and sponsorship, feeding ministry, medical missions, community services and emergency relief."
+    }
+  };
+
+  $rootScope.$on('$routeChangeSuccess', function () {
+    var info = ($route.current && pages[$route.current.originalPath]) || {};
+    document.title = info.title ? info.title + " | " + siteName : siteName;
+    var tag = document.querySelector('meta[name="description"]');
+    if (tag) tag.setAttribute("content", info.description || defaultDescription);
+  });
+});

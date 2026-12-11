@@ -10,6 +10,13 @@
     --ct-shadow-hover: 0 12px 24px rgba(0, 0, 0, .22);
 }
 
+/* ---- Base font: one font for every Church page, matching the home page ----
+   Several page stylesheets set their own global `body` font (tithes, whoweare,
+   remnant, thumbnail-gallery...) and the last one loaded wins, so set it here. */
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
 /* ---- Section bands: navy / cream instead of orange / black / white ---- */
 .orangeBg_Section,
 .redBg_Section {

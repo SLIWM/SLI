@@ -206,7 +206,7 @@
   -webkit-hyphens: auto;
   -ms-hyphens: auto;
   word-wrap: break-word;
-  font-family: "Inter", 'Helvetica Neue', 'Lato', Helvetica, Arial, Sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 /* === All Media Queries Below === */
@@ -280,7 +280,7 @@
   color: #000 !important;
   padding: clamp(3rem, 8vw, 6rem) 1.5rem;
   text-align: center;
-  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 .welcome__icon {
@@ -455,7 +455,7 @@ body.scrollable {
 }
 
 .welcome .hero-title-sm {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: clamp(40px, 7vw, 96px);
   font-weight: 600;
   line-height: 1.1;
@@ -469,7 +469,7 @@ body.scrollable {
   border: 2px solid #fff;
   background: transparent;
   color: #fff;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 18px;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -501,7 +501,7 @@ html { scroll-behavior: smooth; }
   --sl-gold: #dda117;
   --sl-ink: #111111;
 
-  --sl-font-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --sl-font-body: "Poppins", sans-serif;
   --sl-font-logo: "Saira Semi Condensed", "Montserrat", Arial, sans-serif;
 
   --u: min(1.7123vw, 24px);
@@ -959,3 +959,314 @@ html { scroll-behavior: smooth; }
   .sl-section *::after { transition: none !important; }
 }
 
+
+
+/* ==========================================================
+   I'm New page: match the home page's type scale and card style
+   Scoped to .imnew-page so other Church pages are unaffected.
+   Home reference (1280px): section heading 70px/600, sub heading 30px,
+   card title 20px, body 15px/24px light, lead 36px/600, cards with a
+   2px black border and square corners, 1px square buttons.
+   ========================================================== */
+.imnew-page {
+  --home-navy: #031277;
+  --home-blue: #1f3f6a;
+  --home-ink: #111;
+  --home-h1: clamp(1.5rem, 5.5vw, 4.4rem);     /* ~70px on desktop */
+  --home-h2: clamp(1.5rem, 3.2vw, 2.5rem);     /* ~40px on desktop */
+  --home-lead: clamp(18px, 2.86vw, 40px);      /* same as .sl-welcome */
+}
+
+/* ---- Hero ---- */
+.imnew-page .welcome .hero-title-sm {
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.3);
+}
+.imnew-page .welcome__btn {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ---- Intro (matches the home page's welcome message) ---- */
+.imnew-page .welcome__lead,
+.imnew-page .community-intro .lead {
+  max-width: 29.2em;
+  margin-inline: auto;
+  font-size: var(--home-lead);
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--home-ink);
+}
+.imnew-page .welcome__body {
+  max-width: 640px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--home-ink);
+}
+.imnew-page .community-intro h2 {
+  font-size: var(--home-h1);
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: none;
+  color: var(--home-navy);
+}
+.imnew-page .community-intro .closing {
+  font-size: calc(var(--home-lead) * 0.9);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--home-blue);
+}
+
+/* ---- "Get connected" box and ministry cards: home card style ---- */
+.imnew-page .connection-box,
+.imnew-page .ministry {
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: none;
+}
+.imnew-page .connection-box {
+  padding: 30px;
+}
+.imnew-page .connection-box:hover,
+.imnew-page .ministry:hover {
+  box-shadow: none;
+  transform: none;
+}
+.imnew-page .col-left h3 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);   /* 30px, like the home sub headings */
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--home-navy);
+}
+.imnew-page .col-right p {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--home-ink);
+}
+.imnew-page .col-right p strong {
+  font-weight: 600;
+}
+.imnew-page .btn-primary,
+.imnew-page .btn-outline {
+  padding: 8px 20px;
+  border-radius: 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.imnew-page .btn-primary {
+  border: 1px solid #222;
+}
+.imnew-page .btn-outline {
+  border-width: 1px;
+  border-color: #222;
+}
+
+/* ---- Colored feature blocks ---- */
+.imnew-page .sl-feature__text {
+  max-width: 560px;
+}
+.imnew-page .sl-feature__title,
+.imnew-page .sl-feature--groups .sl-feature__title,
+.imnew-page .sl-feature--ministry .sl-feature__title,
+.imnew-page .sl-feature--discipleship .sl-feature__title,
+.imnew-page .sl-feature--worship .sl-feature__title {
+  font-size: var(--home-h2);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+  padding-left: 0;
+}
+.imnew-page .sl-feature__sub,
+.imnew-page .sl-feature--worship .sl-feature__sub {
+  margin-top: 12px;
+  max-width: none;
+  padding-left: 0;
+  font-size: 1.25rem;                         /* 20px, like the home card titles */
+  font-weight: 500;
+  line-height: 1.3;
+}
+.imnew-page .sl-feature__body,
+.imnew-page .sl-feature--groups .sl-feature__body,
+.imnew-page .sl-feature--discipleship .sl-feature__body,
+.imnew-page .sl-feature--worship .sl-feature__body {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 24px;
+}
+.imnew-page .sl-feature__title + .sl-feature__body {
+  margin-top: 20px;
+}
+/* thin text is hard to read on the dark blocks */
+.imnew-page .sl-feature--community .sl-feature__body,
+.imnew-page .sl-feature--ministry .sl-feature__body,
+.imnew-page .sl-feature--worship .sl-feature__body {
+  font-weight: 400;
+}
+.imnew-page .sl-feature__body strong {
+  font-weight: 600;
+}
+
+/* ---- Buttons in the colored blocks: home "ending-button" style ---- */
+.imnew-page .sl-btn,
+.imnew-page .sl-story .sl-btn {
+  width: min(205px, 82%);
+  height: auto;
+  min-height: 37px;
+  padding: 8px 12px;
+  border-width: 1px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.imnew-page .sl-feature .sl-btn {
+  margin-top: 24px;
+  margin-left: 0;
+}
+
+/* ---- Our story ---- */
+.imnew-page .sl-story__title {
+  font-size: var(--home-h1);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--home-navy);
+}
+.imnew-page .sl-story__text {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 24px;
+}
+.imnew-page .sl-story .sl-btn {
+  margin-top: 24px;
+}
+
+/* ---- Our Ministry strip ---- */
+.imnew-page .service-left h2 {
+  font-size: var(--home-h2);
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: none;
+  color: var(--home-navy);
+}
+.imnew-page .ministry p {
+  font-size: 1.25rem;                         /* 20px, like the home card titles */
+  font-weight: 500;
+  color: var(--home-ink);
+}
+
+@media (max-width: 600px) {
+  .imnew-page .sl-feature__text {
+    max-width: none;
+  }
+  .imnew-page .sl-feature__title,
+  .imnew-page .sl-feature--groups .sl-feature__title,
+  .imnew-page .sl-feature--ministry .sl-feature__title,
+  .imnew-page .sl-feature--discipleship .sl-feature__title,
+  .imnew-page .sl-feature--worship .sl-feature__title {
+    font-size: clamp(1.5rem, 10vw, 3rem);
+  }
+  .imnew-page .sl-feature__sub,
+  .imnew-page .sl-feature--worship .sl-feature__sub {
+    font-size: 1.1rem;
+  }
+  .imnew-page .sl-feature__body {
+    font-size: 15px;
+    line-height: 24px;
+    text-align: left;
+  }
+  .imnew-page .sl-btn,
+  .imnew-page .sl-feature .sl-btn,
+  .imnew-page .sl-story .sl-btn {
+    width: min(205px, 82%);
+    height: auto;
+    min-height: 37px;
+    font-size: 0.85rem;
+    margin-inline: auto;
+  }
+  .imnew-page .sl-story__title {
+    font-size: clamp(1.5rem, 10vw, 3rem);
+  }
+}
+
+/* Headings keep their written case (like the home page) and follow each block's text color */
+.imnew-page .sl-feature__title,
+.imnew-page .sl-story__title {
+  text-transform: none;
+}
+.imnew-page .sl-feature__title {
+  color: inherit;
+}
+
+/* ---- Colored feature blocks: centered content with equal left/right margins ----
+   The background stays full width; the text and image sit in a 1200px container.
+   (The old `padding: 0 20px` pushed the text to the screen edge.) */
+.imnew-page .sl-feature__title--center {
+  text-align: left;
+}
+@media (min-width: 601px) {
+  .imnew-page .sl-feature {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(32px, 5vw, 72px);
+    min-height: 0;
+    padding: 64px max(24px, calc((100% - 1200px) / 2));
+  }
+  .imnew-page .sl-feature__text {
+    justify-self: start;
+    width: 100%;
+    max-width: none;
+  }
+  .imnew-page .sl-feature .sl-collage {
+    justify-self: end;
+    max-width: 520px;
+    padding: 0;
+  }
+  /* image on the left: keep it against the left margin */
+  .imnew-page .sl-feature--groups .sl-collage,
+  .imnew-page .sl-feature--discipleship .sl-collage {
+    justify-self: start;
+  }
+}
+@media (max-width: 600px) {
+  .imnew-page .sl-feature {
+    padding: 40px 20px;
+  }
+}
+
+/* ---- Whole white intro area: one faded photo on the left, fading into white ----
+   (ghosted background like the "Times & Location" banner reference)
+   .imnew-intro wraps: the "imperfect people" strip, the divider, "Two Ministries"
+   and the "Get connected" box. */
+.imnew-page .imnew-intro {
+  display: flow-root;   /* keep the box margin inside so the photo reaches the next block */
+  background:
+    linear-gradient(90deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.86) 32%,
+      #fff 62%),
+    url("../images/getConnected.jpg") left top / cover no-repeat,
+    #fff;
+}
+/* let the photo show through the sections inside */
+.imnew-page .imnew-intro .imperfect,
+.imnew-page .imnew-intro .sl-divider,
+.imnew-page .imnew-intro .community-intro {
+  background: transparent !important;
+}
+@media (max-width: 600px) {
+  .imnew-page .imnew-intro {
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.86)),
+      url("../images/getConnected.jpg") center / cover no-repeat,
+      #fff;
+  }
+}
